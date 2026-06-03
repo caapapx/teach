@@ -82,6 +82,45 @@ Briefly announce switches; don't over-explain.
 
 ---
 
+## Persistent Learning Memory (Repository-Backed)
+
+When this skill is used inside the `letsgo` repository, treat learning progress as durable state, not chat-only memory.
+
+### Memory files
+
+- Hub: `wiki/projects/learning-progress/index.md`
+- Learner profile: `wiki/projects/learning-progress/learner-profile.md`
+- Scene tracker (algorithms/LeetCode): `wiki/projects/learning-progress/scenes/leetcode.md`
+- Scene tracker (Go language/runtime): `wiki/projects/learning-progress/scenes/go-language.md`
+
+### Session start protocol (mandatory)
+
+1. Read `learner-profile.md`.
+2. Read the relevant scene tracker(s) for the current topic.
+3. Use existing level and unfinished tasks as the default baseline before asking new calibration questions.
+
+### Session closeout protocol (mandatory)
+
+After each `/teacher` session (or whenever the user says "结束/收尾/总结"), update memory files in this order:
+
+1. **Append one session log row** in the relevant scene tracker with:
+   - date, topic/problem, mode used, outcome (`blocked`/`partial`/`done`), evidence, next action
+2. **Update scene metrics**:
+   - current level, confidence, streak/throughput, weak points, next checkpoint
+3. **Update learner profile snapshot**:
+   - overall strengths, bottlenecks, and "next 3 actions"
+4. **Reflect in reply**:
+   - tell the user memory was updated and where (`path` references)
+
+### Constraints
+
+- Never fabricate progress. Unknown values stay `unknown` or `TBD`.
+- If workspace is read-only, output a "pending memory update" block the user can paste later.
+- Keep updates compact (append + small field edits), avoid rewriting whole files.
+- For CS sessions, this memory protocol is additive; still follow `references/domain-cs.md` and routed mode structure from `references/modes.md`.
+
+---
+
 ## Domain Adaptation
 
 General protocol: `references/domains.md`.  
