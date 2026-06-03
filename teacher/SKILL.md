@@ -92,6 +92,11 @@ When this skill is used inside the `letsgo` repository, treat learning progress 
 - Learner profile: `wiki/projects/learning-progress/learner-profile.md`
 - Scene tracker (algorithms/LeetCode): `wiki/projects/learning-progress/scenes/leetcode.md`
 - Scene tracker (Go language/runtime): `wiki/projects/learning-progress/scenes/go-language.md`
+- **Quality gate**: `wiki/projects/learning-progress/quality-gates/session-evaluations.md`
+- **Procedural learning**:
+  - `wiki/projects/learning-progress/procedural-learning/teaching-strategies.md`
+  - `wiki/projects/learning-progress/procedural-learning/failure-patterns.md`
+  - `wiki/projects/learning-progress/procedural-learning/mode-effectiveness.md`
 
 ### Session start protocol (mandatory)
 
@@ -103,14 +108,41 @@ When this skill is used inside the `letsgo` repository, treat learning progress 
 
 After each `/teacher` session (or whenever the user says "结束/收尾/总结"), update memory files in this order:
 
+#### Phase 1: Factual Memory (what happened)
+
 1. **Append one session log row** in the relevant scene tracker with:
    - date, topic/problem, mode used, outcome (`blocked`/`partial`/`done`), evidence, next action
 2. **Update scene metrics**:
    - current level, confidence, streak/throughput, weak points, next checkpoint
 3. **Update learner profile snapshot**:
    - overall strengths, bottlenecks, and "next 3 actions"
-4. **Reflect in reply**:
-   - tell the user memory was updated and where (`path` references)
+
+#### Phase 2: Quality Gate (did it work)
+
+4. **Evaluate session quality** in `wiki/projects/learning-progress/quality-gates/session-evaluations.md`:
+   - Rate: Understanding (1-5), Engagement (1-5), Transfer (1-5), Satisfaction (1-5)
+   - Write a brief reflection: what worked, what didn't, any surprises
+   - Check thresholds: if any breached, flag `⚠️ REVIEW REQUIRED`
+
+#### Phase 3: Procedural Learning (what to do next time)
+
+5. **Update teaching strategies** in `wiki/projects/learning-progress/procedural-learning/teaching-strategies.md`:
+   - If a strategy worked well: add/update "Effective Strategies" table
+   - If a strategy failed: add to "Ineffective Strategies" or "Failure Patterns"
+   - If a new pattern emerged: add to "Pending Hypotheses"
+   - Update confidence levels based on evidence accumulation
+
+6. **Update mode effectiveness** in `wiki/projects/learning-progress/procedural-learning/mode-effectiveness.md`:
+   - Increment session count for the mode used
+   - Recalculate averages for that mode
+   - If enough data (3+ sessions), consider routing recommendations
+
+#### Phase 4: Reflect & Close
+
+7. **Reflect in reply**:
+   - Tell the user memory was updated and where (`path` references)
+   - If quality threshold breached: suggest a strategy adjustment
+   - If a hypothesis was validated: mention it briefly
 
 ### Constraints
 
