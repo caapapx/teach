@@ -9,8 +9,11 @@
 **先判断格式，再决定是否生成 HTML。默认选轻量格式。**
 
 ```
+需要系统沉淀高价值知识、架构原则或带自测的教学课件？
+  └─ YES → 交付交互式课件与速查表（lessons/NNNN-*.html 与 reference/*-cheatsheet.html，详见 references/lesson-artifacts.md）
+
 概念有 3+ 离散状态/步骤，且时序、交互、并发是理解的关键？
-  └─ YES → 交互式 HTML（生成成本高，仅限真正需要动起来的概念）
+  └─ YES → 交互式动效模拟器（docs/{domain}/*.html，本文件后述规范）
 
 结构性展示，无时间维度（如类型关系、内存布局）？
   └─ YES → ASCII 图（对话内直接嵌入）

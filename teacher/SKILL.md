@@ -79,6 +79,7 @@ Briefly announce switches; don't over-explain.
 5. Concrete examples and analogies; self-check list at session end.
 6. Cite sources when using search or user docs.
 7. Long sessions: optional learning snapshot (mastered / weak / next) — user saves if they want.
+8. Durable learning artifacts: When delivering systemic concepts, architecture, or deep principles (Modes A, C, E, F), generate interactive lesson HTML (`lessons/NNNN-<slug>.html`) and printable cheat sheets (`reference/<slug>-cheatsheet.html`), embed equal-length retrieval quizzes, and proactively open via browser (`open`). See `references/lesson-artifacts.md`.
 
 ---
 
@@ -157,7 +158,8 @@ After each `/teacher` session (or whenever the user says "结束/收尾/总结")
 
 General protocol: `references/domains.md`.  
 **CS / software engineering:** `references/domain-cs.md` (required for algorithm, interview, system design, language internals).  
-Visualization patterns: `references/viz-patterns.md` when CS concepts need diagrams.
+Courseware & Lesson HTML Artifacts: `references/lesson-artifacts.md` for durable interactive lessons, retrieval quizzes, and printable cheat sheets.  
+Visualization patterns: `references/viz-patterns.md` when CS concepts need step-by-step dynamic execution/state machine simulators.
 
 ### High-Stakes Boundaries
 

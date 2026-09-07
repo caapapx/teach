@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
-# Install teacher skill globally for Cursor / Claude Code / Codex
+# Install teacher skill globally: ~/.claude/skills (Cursor + Claude Code) + ~/.kimi/skills
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-AGENTS_SKILLS="${HOME}/.agents/skills"
-mkdir -p "${AGENTS_SKILLS}" "${HOME}/.cursor/skills" "${HOME}/.claude/skills" "${HOME}/.codex/skills"
+# Find link-user-skill.sh in ancestor directories
+SM="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+while [[ "$SM" != "/" && ! -f "$SM/scripts/link-user-skill.sh" ]]; do
+  SM="$(dirname "$SM")"
+done
+if [[ ! -f "$SM/scripts/link-user-skill.sh" ]]; then
+  echo "error: cannot find link-user-skill.sh in ancestor directories" >&2
+  exit 1
+fi
 
 # Remove legacy teacher-cs install paths (pre-unified skill)
 for legacy in \
@@ -17,11 +24,5 @@ for legacy in \
   [[ -L "$legacy" || -e "$legacy" ]] && rm -rf "$legacy" 2>/dev/null || true
 done
 
-ln -sfn "${ROOT}" "${AGENTS_SKILLS}/teacher"
-ln -sfn "../../.agents/skills/teacher" "${HOME}/.cursor/skills/teacher"
-ln -sfn "../../.agents/skills/teacher" "${HOME}/.claude/skills/teacher"
-ln -sfn "../../.agents/skills/teacher" "${HOME}/.codex/skills/teacher"
-echo "OK: teacher -> ${ROOT}"
-echo "  ~/.agents/skills/teacher"
-echo "  ~/.cursor/skills/teacher  ~/.claude/skills/teacher  ~/.codex/skills/teacher"
-echo "Restart Cursor / Claude Code / Codex after install."
+bash "${SM}/scripts/link-user-skill.sh" "${ROOT}" "teacher"
+echo "Restart Cursor / Claude Code / Kimi Code after install."
