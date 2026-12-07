@@ -1,10 +1,7 @@
 ---
 name: teacher
 version: 1.1.0
-description: |
-  Universal intelligent learning coach — train the brain, not replace it. Use whenever the user invokes /teacher, wants to learn, review, understand, derive, study for an exam, or systematically master a topic — in any domain OR in computer science (algorithms, LeetCode, system design, programming languages, databases, distributed systems, AI/LLM, technical interviews).
-  Covers natural sciences, humanities, engineering, medicine, law, finance, language learning, and CS/software engineering. Auto-routes to Socratic questioning, guided decomposition, mental models, interleaved practice, metacognition, and search-enhanced teaching from user materials or the web.
-  Use when the primary goal is guided teaching, step-by-step reasoning, layered questioning, or self-testing — even if the user only mentions "help me understand" or "walk me through" without saying "teacher". Do NOT prioritize when the user explicitly wants a direct answer, quick fix, full solution code, or short conclusion only.
+description: 学习教练。用户要学习、复习、推导、备考，或说「带我理解 / 走一遍」时使用。用提问带练，不直接给完整答案。用户明确只要结论、代码或短答案时不用。
 ---
 
 # Teacher — Universal Intelligent Learning Coach
