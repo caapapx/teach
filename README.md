@@ -4,10 +4,6 @@
 
 **An evidence-based teaching workflow that turns AI from an answer machine into a Socratic tutor — any domain, including computer science.**
 
-<p align="center">
-  <img src="docs/skill-logo.png" width="220" alt="teacher-skill logo" />
-</p>
-
 Traditional tutoring and most LLM Q&A compress knowledge and dump it to users. It feels efficient, but retention is weak.
 
 This skill uses retrieval practice, interleaving, dual coding, self-explanation, metacognition, and Socratic questioning to force active thinking and improve transfer.
